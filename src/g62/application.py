@@ -49,7 +49,7 @@ class G62Processor(Application):
         await self.apply_decoded(decoded)
 
         if "latitude" in decoded and "longitude" in decoded:
-            position = {"lat": decoded["latitude"], "lng": decoded["longitude"]}
+            position = {"lat": decoded["latitude"], "long": decoded["longitude"]}
             await self.api.update_channel_aggregate("location", position, replace_data=True)
             await self.api.create_message("location", position)
 
