@@ -49,10 +49,9 @@ class G62Processor(Application):
         await self.apply_decoded(decoded)
 
         if "latitude" in decoded and "longitude" in decoded:
-            await self.api.create_message(
-                "location",
-                {"lat": decoded["latitude"], "lng": decoded["longitude"]},
-            )
+            position = {"lat": decoded["latitude"], "lng": decoded["longitude"]}
+            await self.api.update_channel_aggregate("location", position, replace_data=True)
+            await self.api.create_message("location", position)
 
     async def apply_decoded(self, d: dict):
         mapping = {
