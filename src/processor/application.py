@@ -263,8 +263,14 @@ class DigitalMatterProcessor(Application):
             await self.api.update_channel_aggregate("location", position, replace_data=True)
             await self.api.create_message("location", position)
 
-        # Update connection status. Online as of this report, and offline
-        # once Offline After has passed without another.
+        if self.config.update_connection_status.value:
+            await self._update_connection()
+
+        await self._update_power_on()
+
+    async def _update_connection(self):
+        """Online as of this report, and offline once Offline After has passed
+        without another."""
         now = datetime.now(timezone.utc)
         offline_at = self._offline_at(now)
         await self._ensure_connection_config(int((offline_at - now).total_seconds()))
@@ -273,8 +279,6 @@ class DigitalMatterProcessor(Application):
             connection_status=ConnectionStatus.periodic_unknown,
             offline_at=offline_at,
         )
-
-        await self._update_power_on()
 
     def _offline_at(self, reported_at: datetime) -> datetime:
         """When a device that reported in at ``reported_at`` is next called offline.

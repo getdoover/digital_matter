@@ -80,6 +80,15 @@ class DigitalMatterProcessorConfig(config.Schema):
         show_if=config.equal(device_type, DeviceType.vehicle_tracker),
     )
 
+    update_connection_status = config.Boolean(
+        "Update Connection Status",
+        default=True,
+        advanced=True,
+        description="Show the device online when the tracker reports in, and offline once it has "
+        "gone quiet. Turn off when this app is installed alongside another that owns the device's "
+        "connection, e.g. a tracker fitted to a machine whose Doovit already reports online and offline.",
+    )
+
     offline_after_mins = config.Integer(
         "Offline After (minutes)",
         default=DEFAULT_OFFLINE_AFTER_MINS,
